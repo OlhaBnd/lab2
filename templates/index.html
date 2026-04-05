@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ТЕС - система моніторингу</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            margin-top: 30px;
+        }
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px auto;
+            width: 350px;
+            border-radius: 10px;
+        }
+        .ok { color: lightgreen; }
+        .bad { color: red; }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid gray;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Панель керування ТЕС</h1>
+
+<div class="container">
+
+<div class="card">
+    <h2>{{.Name}}</h2>
+
+    <p><b>Температура:</b> {{.Temperature}} °C</p>
+    <p><b>Потужність:</b> {{.Power}} МВт</p>
+
+    {{if .IsWorking}}
+        <p class="ok">Стан: працює</p>
+    {{else}}
+        <p class="bad">Стан: зупинено</p>
+    {{end}}
+
+    <p><b>Час:</b> {{.Time}}</p>
+</div>
+
+<h2>Дані датчиків</h2>
+
+<table>
+<tr>
+    <th>Назва</th>
+    <th>Значення</th>
+    <th>Одиниця</th>
+</tr>
+
+{{range .Sensors}}
+<tr>
+    <td>{{.Name}}</td>
+    <td>{{.Value}}</td>
+    <td>{{.Unit}}</td>
+</tr>
+{{end}}
+
+</table>
+
+</div>
+
+</body>
+</html>
